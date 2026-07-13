@@ -45,8 +45,15 @@ app.get('/', (req, res) => {
     res.send('🚀 Stream Clipper SaaS Backend Live...');
 });
 
+const clipRoutes = require('./routes/clipRoutes.js');
+const path = require('path');
+
+// Serve static video clips
+app.use('/api/static/clips', express.static(path.join(__dirname, 'services/clipper/viral_clips')));
+
 // Mount routers
 app.use('/api/auth', authRoutes);
+app.use('/api/clips', clipRoutes);
 
 // ==========================================
 // 3. ERROR HANDLING

@@ -17,7 +17,8 @@ const sendTokenResponse = (user, statusCode, res, message) => {
     
     // Use standardized ApiResponse
     ApiResponse.success(res, statusCode, message, {
-        user: { id: user._id, email: user.email }
+        user: { id: user._id, name: user.name, email: user.email },
+        token: token
     });
 };
 

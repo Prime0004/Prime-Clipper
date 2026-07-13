@@ -8,14 +8,14 @@ const HTTP_STATUS = require('../utils/httpStatusCodes');
  * @returns {Promise<Object>} user document
  */
 exports.register = async (userData) => {
-    const { email, password } = userData;
+    const { name, email, password } = userData;
     
     const userExists = await User.findOne({ email });
     if (userExists) {
         throw new ErrorResponse('Email is already registered', HTTP_STATUS.BAD_REQUEST);
     }
     
-    const user = await User.create({ email, password });
+    const user = await User.create({ name, email, password });
     return user;
 };
 
