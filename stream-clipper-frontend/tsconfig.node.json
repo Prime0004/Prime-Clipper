@@ -5,7 +5,9 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "allowSyntheticDefaultImports": true,
-    "strict": true
+    "allowJs": true,
+    "strict": true,
+    "outDir": "./dist-config"
   },
-  "include": ["vite.config.ts", "postcss.config.js", "tailwind.config.js"]
+  "include": ["vite.config.js", "postcss.config.js", "tailwind.config.js"]
 }
